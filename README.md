@@ -18,7 +18,7 @@ Student code: [Anarkhan]     My shop sells: [handworks/suveniers/furniture/thing
 
 *(Сделай схему на excalidraw.com: 3 блока — Frontend (`index.html`, `shop-api.js`), Backend (`server.py`), Database (`shop.db`) и 4 стрелки между ними, сохрани скриншот как `images/diagram.png`)*
 
-![Diagram](images/diagram.png)
+![Diagram](https://excalidraw.com/#json=bJRt09BfdcYAuIgAF8KdK,y54Y4VmzqIZ1SIBzyZZuog)
 
 **My diagram in words:**
 1. **Request:** The Frontend (`index.html` + `shop-api.js`) sends an HTTP request (like `/api/products`) to the Backend (`server.py`).
@@ -52,7 +52,7 @@ Table orders {
 }
 ```
 
-![Database](images/database.png)
+![Database](https://dbdiagram.io/d/6b20bfcc772b8213811e3a87)
 
 1. **What does each table store?**
    * `products` stores information about the items for sale (name, price, description).
