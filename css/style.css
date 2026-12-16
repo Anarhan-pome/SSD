@@ -1,12 +1,15 @@
 :root {
     --burgundy: #6b1d2f;
-    --burgundy-dark: #4e1220;
-    --burgundy-soft: #f7eef0;
-    --bg-cream: #fcfaf9;
+    --burgundy-dark: #4a111f;
+    --burgundy-soft: #f9f2f4;
+    --gold: #c59b3c;
+    --gold-light: #e5c675;
+    --gold-soft: #fbf6ea;
+    --bg-cream: #fcfaf8;
     --white: #ffffff;
     --text-dark: #261a1d;
     --text-muted: #756367;
-    --border-light: #eadcdf;
+    --border-gold: rgba(197, 155, 60, 0.35);
 }
 
 body {
@@ -16,25 +19,28 @@ body {
     color: var(--text-dark);
 }
 
-/* Шапка сайта */
+/* Шапка сайта с золотой линией снизу */
 header {
     background-color: var(--white);
     padding: 18px 45px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(107, 29, 47, 0.06);
     position: sticky;
     top: 0;
     z-index: 50;
 }
 
 .logo {
-    font-size: 1.6em;
+    font-size: 1.65em;
     font-weight: bold;
     color: var(--burgundy);
     text-decoration: none;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 2px;
 }
 
 nav {
@@ -49,65 +55,72 @@ nav a {
     text-decoration: none;
     font-size: 0.95em;
     font-weight: 500;
-    padding-bottom: 3px;
+    padding-bottom: 4px;
+    transition: color 0.2s;
 }
 
 nav a:hover, nav a.active {
     color: var(--burgundy);
-    border-bottom: 2px solid var(--burgundy);
+    border-bottom: 2px solid var(--gold);
 }
 
 .cart-nav-btn {
-    background-color: var(--burgundy);
-    color: var(--white);
-    border: none;
-    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    padding: 9px 20px;
     border-radius: 25px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s;
+    box-shadow: 0 3px 10px rgba(107, 29, 47, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .cart-nav-btn:hover {
-    background-color: var(--burgundy-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(197, 155, 60, 0.35);
 }
 
-/* Баннер Hero */
+/* Баннер Hero с золотой рамкой и акцентами */
 .hero {
     background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
     color: var(--white);
     text-align: center;
-    padding: 55px 20px;
+    padding: 60px 20px;
+    border-bottom: 3px solid var(--gold);
 }
 
 .hero-tag {
     font-family: sans-serif;
     font-size: 0.75em;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 5px 12px;
+    color: var(--gold-light);
+    background: rgba(197, 155, 60, 0.16);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
     border-radius: 20px;
+    font-weight: bold;
 }
 
 .hero h1 {
-    font-size: 2.2em;
-    margin: 16px auto 12px;
-    max-width: 720px;
+    font-size: 2.25em;
+    margin: 18px auto 12px;
+    max-width: 740px;
 }
 
 .hero p {
     font-family: sans-serif;
-    color: #f0dce0;
+    color: #f3e4e7;
     max-width: 600px;
     margin: auto;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 /* Сетка карточек */
 main {
     max-width: 1180px;
-    margin: 40px auto;
+    margin: 45px auto;
     padding: 0 30px;
 }
 
@@ -119,19 +132,20 @@ main {
 
 .card {
     background: var(--white);
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border-gold);
     border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 6px 18px rgba(107, 29, 47, 0.06);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 24px rgba(107, 29, 47, 0.12);
+    border-color: var(--gold);
+    box-shadow: 0 12px 26px rgba(197, 155, 60, 0.22);
 }
 
 .card img {
@@ -139,6 +153,7 @@ main {
     height: 220px;
     object-fit: cover;
     background-color: var(--burgundy-soft);
+    border-bottom: 2px solid var(--gold);
 }
 
 .card-body {
@@ -150,8 +165,9 @@ main {
     font-size: 0.72em;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--burgundy);
-    background-color: var(--burgundy-soft);
+    color: #8f6b1e;
+    background-color: var(--gold-soft);
+    border: 1px solid var(--border-gold);
     padding: 4px 10px;
     border-radius: 6px;
     font-weight: bold;
@@ -177,14 +193,14 @@ main {
 
 .price {
     font-family: sans-serif;
-    font-size: 1.15em;
+    font-size: 1.18em;
     font-weight: bold;
     color: var(--burgundy);
     margin-bottom: 12px;
     display: block;
 }
 
-/* Две кнопки на карточке: Посмотреть и В корзину */
+/* Две кнопки на карточке: Посмотреть (с золотой рамкой) и В корзину (бордово-золотая) */
 .card-actions {
     display: flex;
     gap: 10px;
@@ -192,9 +208,9 @@ main {
 
 .outline-btn {
     flex: 1;
-    background: var(--white);
+    background: var(--gold-soft);
     color: var(--burgundy);
-    border: 1.5px solid var(--burgundy);
+    border: 1.5px solid var(--gold);
     padding: 9px 12px;
     border-radius: 8px;
     font-family: sans-serif;
@@ -203,36 +219,38 @@ main {
     cursor: pointer;
     text-align: center;
     text-decoration: none;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
 
 .outline-btn:hover {
-    background: var(--burgundy-soft);
+    background: var(--gold);
+    color: var(--white);
 }
 
 .burgundy-btn {
     flex: 1.2;
-    background: var(--burgundy);
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
     color: var(--white);
-    border: none;
+    border: 1.5px solid var(--gold);
     padding: 10px 14px;
     border-radius: 8px;
     font-family: sans-serif;
     font-weight: bold;
     font-size: 0.88em;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: opacity 0.2s, box-shadow 0.2s;
 }
 
 .burgundy-btn:hover {
-    background: var(--burgundy-dark);
+    opacity: 0.94;
+    box-shadow: 0 4px 12px rgba(197, 155, 60, 0.35);
 }
 
 /* Модальное окно "Посмотреть" */
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(38, 26, 29, 0.6);
+    background: rgba(38, 26, 29, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -242,6 +260,7 @@ main {
 
 .modal-card {
     background: var(--white);
+    border: 2px solid var(--gold);
     border-radius: 16px;
     max-width: 720px;
     width: 100%;
@@ -249,7 +268,7 @@ main {
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     position: relative;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
 }
 
 .modal-card img {
@@ -257,6 +276,7 @@ main {
     height: 100%;
     min-height: 300px;
     object-fit: cover;
+    border-right: 2px solid var(--gold);
 }
 
 .modal-info {
@@ -271,6 +291,7 @@ main {
     top: 14px;
     right: 16px;
     background: var(--white);
+    border: 1px solid var(--gold);
     border-radius: 50%;
     width: 32px;
     height: 32px;
@@ -278,7 +299,7 @@ main {
 
 .modal-price {
     font-family: sans-serif;
-    font-size: 1.3em;
+    font-size: 1.35em;
     font-weight: bold;
     color: var(--burgundy);
     margin: 16px 0;
@@ -292,7 +313,8 @@ main {
     width: 360px;
     height: 100%;
     background: var(--white);
-    box-shadow: -6px 0 25px rgba(38, 26, 29, 0.18);
+    border-left: 2px solid var(--gold);
+    box-shadow: -6px 0 25px rgba(38, 26, 29, 0.2);
     padding: 26px;
     display: flex;
     flex-direction: column;
@@ -309,7 +331,7 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1.5px solid var(--gold);
     padding-bottom: 12px;
 }
 
@@ -334,7 +356,7 @@ main {
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid var(--burgundy-soft);
+    border-bottom: 1px solid var(--gold-soft);
     font-size: 0.92em;
 }
 
@@ -357,10 +379,10 @@ main {
 
 .profile-sidebar, .profile-orders, .form-box {
     background: var(--white);
-    border: 1px solid var(--border-light);
+    border: 1.5px solid var(--border-gold);
     border-radius: 16px;
     padding: 30px;
-    box-shadow: 0 6px 18px rgba(107, 29, 47, 0.05);
+    box-shadow: 0 6px 20px rgba(107, 29, 47, 0.06);
 }
 
 .profile-sidebar {
@@ -368,10 +390,11 @@ main {
 }
 
 .avatar-circle {
-    width: 76px;
-    height: 76px;
-    background: var(--burgundy);
-    color: var(--white);
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    color: var(--gold-light);
+    border: 2px solid var(--gold);
     font-size: 2em;
     border-radius: 50%;
     display: flex;
@@ -388,7 +411,7 @@ main {
 
 .divider {
     border: 0;
-    border-top: 1px solid var(--border-light);
+    border-top: 1px solid var(--border-gold);
     margin: 20px 0;
 }
 
@@ -402,10 +425,16 @@ input {
     width: 100%;
     padding: 12px 14px;
     margin: 10px 0;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border-gold);
     border-radius: 8px;
     box-sizing: border-box;
     font-family: sans-serif;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
 }
 
 .muted-text {
@@ -426,7 +455,8 @@ input {
     align-items: center;
     gap: 15px;
     padding: 14px;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border-gold);
+    background: var(--gold-soft);
     border-radius: 10px;
     margin-top: 12px;
     font-family: sans-serif;
@@ -436,5 +466,6 @@ input {
     width: 55px;
     height: 55px;
     border-radius: 8px;
+    border: 1px solid var(--gold);
     object-fit: cover;
 }
