@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - Atelier Miniatures</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Atelier Miniatures & Handworks</div>
+        <nav>
+            <a href="index.html">Catalog</a>
+            <a href="profile.html">My Profile</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-card">
+            <h2>My Creator Profile</h2>
+            <p><strong>Name:</strong> <span id="profile-name">Guest Creator</span></p>
+            <p><strong>Email:</strong> <span id="profile-email">Not registered yet (using ID #1)</span></p>
+            <a href="register.html" class="secondary-link">Switch / Register New Account →</a>
+        </div>
+
+        <div class="orders-section">
+            <h3>My Purchased Orders (from SQLite Database)</h3>
+            <div id="orders-list">Loading your orders...</div>
+        </div>
+    </main>
+
+    <script src="js/shop-api.js"></script>
+</body>
+</html>

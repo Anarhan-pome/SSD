@@ -1,8 +1,10 @@
 CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
+    category TEXT NOT NULL,
     price INTEGER NOT NULL,
-    description TEXT
+    description TEXT,
+    image_url TEXT
 );
 
 CREATE TABLE IF NOT EXISTS users (
@@ -18,10 +20,12 @@ CREATE TABLE IF NOT EXISTS orders (
     quantity INTEGER
 );
 
-INSERT INTO products (name, price, description) VALUES
-('Wireless Headphones', 4500, 'Noise-canceling over-ear Bluetooth headphones'),
-('Mechanical Keyboard', 5200, 'RGB backlit compact gaming keyboard'),
-('Smart Watch', 6800, 'Fitness tracker with heart rate monitor'),
-('USB-C Power Bank', 2300, '20000mAh fast charging portable battery'),
-('Laptop Stand', 1500, 'Adjustable aluminum ergonomic desk stand'),
-('Wireless Mouse', 1800, 'Silent rechargeable ergonomic mouse');
+INSERT INTO products (name, category, price, description, image_url) VALUES
+('Aesthetic Wooden Villa Model', 'Models', 3800, 'Handmade miniature wooden house kit with warm LED lights', 'https://unsplash.com'),
+('Miniature Cozy Armchair', 'Furniture', 1200, 'Handcrafted tiny linen & oak armchair for architectural dioramas', 'https://unsplash.com'),
+('Architectural Craft Cardboard Pack', 'Special Cardboards', 650, '10 sheets of dense 2mm kraft & white modeling cardboard', 'https://unsplash.com'),
+('Crystal Clear Craft Glue (100ml)', 'Glue & Tools', 420, 'Fast-drying invisible precision glue for wood, paper, and miniatures', 'https://unsplash.com'),
+('Botanical Pressed Flower Frame', 'Handworks & Souvenirs', 1950, 'Aesthetic handmade glass & brass wall souvenir with dried wildflowers', 'https://unsplash.com'),
+('Precision Craft Knife & Mat Set', 'Handwork Supplies', 1100, 'Self-healing cutting mat with fine scalpel blades for detailed models', 'https://unsplash.com'),
+('Cozy Greenhouse Diorama Kit', 'Models', 4200, 'DIY miniature glasshouse model with tiny clay pots and wooden shelves', 'https://unsplash.com'),
+('Handmade Ceramic Miniature Vase Set', 'Souvenirs', 950, 'Set of 3 tiny hand-painted aesthetic vases for shelf decor or dollhouses', 'https://unsplash.com');

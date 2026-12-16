@@ -20,6 +20,10 @@ def home():
 def register_page():
     return send_from_directory('.', 'register.html')
 
+@app.route('/profile')
+def profile_page():
+    return send_from_directory('.', 'profile.html')
+
 @app.route('/api/products', methods=['GET'])
 def get_products():
     conn = sqlite3.connect('shop.db')
@@ -32,13 +36,43 @@ def get_products():
 def register_user():
     data = request.json
     conn = sqlite3.connect('shop.db')
-    conn.execute(
+    cursor = conn.cursor()
+    cursor.execute(
         'INSERT INTO users (username, email) VALUES (?, ?)',
         (data['username'], data['email'])
     )
+    user_id = cursor.lastrowid
     conn.commit()
     conn.close()
-    return jsonify({'message': 'Registration successful!'})
+    return jsonify({'message': 'Welcome to Atelier Craft!', 'user_id': user_id, 'username': data['username'], 'email': data['email']})
+
+@app.route('/api/orders', methods=['POST'])
+def create_order():
+    data = request.json
+    user_id = data.get('user_id', 1)
+    items = data.get('items', [])
+    conn = sqlite3.connect('shop.db')
+    for item in items:
+        conn.execute(
+            'INSERT INTO orders (user_id, product_id, quantity) VALUES (?, ?, ?)',
+            (user_id, item['id'], item['quantity'])
+        )
+    conn.commit()
+    conn.close()
+    return jsonify({'message': 'Order saved to database!'})
+
+@app.route('/api/orders/<int:user_id>', methods=['GET'])
+def get_user_orders(user_id):
+    conn = sqlite3.connect('shop.db')
+    conn.row_factory = sqlite3.Row
+    orders = conn.execute('''
+        SELECT orders.id, products.name, products.price, orders.quantity, (products.price * orders.quantity) AS total
+        FROM orders
+        JOIN products ON orders.product_id = products.id
+        WHERE orders.user_id = ?
+    ''', (user_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in orders])
 
 if __name__ == '__main__':
     init_db()

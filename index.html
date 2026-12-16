@@ -2,22 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Online Shop</title>
+    <title>Atelier Miniatures & Handworks</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
-        <h1>My Tech Online Shop</h1>
+        <div class="logo">Atelier Miniatures & Handworks</div>
         <nav>
-            <a href="index.html">Shop</a>
+            <a href="index.html">Catalog</a>
+            <a href="profile.html">My Profile</a>
             <a href="register.html">Register</a>
+            <button id="cart-toggle-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
         </nav>
     </header>
 
+    <section class="hero">
+        <h1>Aesthetic House Models, Miniatures & Craft Supplies</h1>
+        <p>Handcrafted souvenirs, tiny furniture, precision glue, and architectural cardboards for creators.</p>
+    </section>
+
     <main>
-        <h2>Our Products</h2>
         <div id="products-container" class="grid"></div>
     </main>
+
+    <!-- Выдвижная корзина (Cart Drawer) -->
+    <div id="cart-drawer" class="cart-drawer hidden">
+        <div class="cart-header">
+            <h3>Your Basket</h3>
+            <button id="close-cart-btn" class="close-btn">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <p class="cart-total">Total: <span id="cart-total-price">0</span> KGS</p>
+            <button id="checkout-btn" class="checkout-btn">Buy Now (Place Order)</button>
+            <p id="order-status" class="status-msg"></p>
+        </div>
+    </div>
 
     <script src="js/shop-api.js"></script>
 </body>
