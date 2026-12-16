@@ -1,48 +1,44 @@
 import sqlite3
-from flask import Flask, jsonify, render_template
+import os
+from flask import Flask, jsonify, request, send_from_directory
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='.', static_url_path='')
 
-# 1. Инициализация базы данных и добавление тестовых товаров
 def init_db():
-    conn = sqlite3.connect('shop.db')
-    cursor = conn.cursor()
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            price REAL NOT NULL,
-            description TEXT,
-            image_url TEXT
-        )
-    ''')
-    # Добавляем заглушки, если таблица пустая
-    cursor.execute('SELECT COUNT(*) FROM products')
-    if cursor.fetchone()[0] == 0:
-        cursor.executemany(
-            'INSERT INTO products (title, price, description, image_url) VALUES (?, ?, ?, ?)',
-            [
-                ('Товар 1', 1000, 'Описание заглушка 1', ''),
-                ('Товар 2', 2500, 'Описание заглушка 2', ''),
-                ('Товар 3', 500, 'Описание заглушка 3', '')
-            ]
-        )
-    conn.commit()
-    conn.close()
+    if not os.path.exists('shop.db'):
+        conn = sqlite3.connect('shop.db')
+        with open('database.sql', 'r', encoding='utf-8') as f:
+            conn.executescript(f.read())
+        conn.commit()
+        conn.close()
 
-# 2. Маршрут для главной страницы (Frontend)
 @app.route('/')
-def index():
-    return render_template('index.html')
+def home():
+    return send_from_directory('.', 'index.html')
 
-# 3. API для получения списка товаров из БД (Backend -> Frontend)
-@app.route('/api/products')
+@app.route('/register')
+def register_page():
+    return send_from_directory('.', 'register.html')
+
+@app.route('/api/products', methods=['GET'])
 def get_products():
     conn = sqlite3.connect('shop.db')
     conn.row_factory = sqlite3.Row
     products = conn.execute('SELECT * FROM products').fetchall()
     conn.close()
     return jsonify([dict(row) for row in products])
+
+@app.route('/api/register', methods=['POST'])
+def register_user():
+    data = request.json
+    conn = sqlite3.connect('shop.db')
+    conn.execute(
+        'INSERT INTO users (username, email) VALUES (?, ?)',
+        (data['username'], data['email'])
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({'message': 'Registration successful!'})
 
 if __name__ == '__main__':
     init_db()
