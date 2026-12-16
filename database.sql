@@ -1,31 +1,31 @@
 CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    category TEXT NOT NULL,
-    price INTEGER NOT NULL,
-    description TEXT,
-    image_url TEXT
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+name TEXT NOT NULL,
+category TEXT NOT NULL,
+price INTEGER NOT NULL,
+descri ption TEXT,
+image_url TEXT
 );
 
 CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL,
-    email TEXT NOT NULL
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+username TEXT NOT NULL,
+email TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS orders (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    product_id INTEGER,
-    quantity INTEGER
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+user_id INTEGER,
+product_id INTEGER,
+quantity INTEGER
 );
 
-INSERT INTO products (name, category, price, description, image_url) VALUES
-('Miniature Wooden Villa', 'House Models', 4200, 'Handcrafted two-story wooden house model with warm interior LED lighting and tiny furniture.', 'https://unsplash.com'),
-('Tiny Velvet & Oak Armchair', 'Miniature Furniture', 1350, 'Aesthetic 1:12 scale handmade armchair crafted from natural oak wood and soft linen fabric.', 'https://unsplash.com'),
-('Architectural Kraft Cardboard Set', 'Special Cardboards', 680, 'Pack of 12 dense 2mm textured craft and ivory modeling boards for sturdy miniature walls.', 'https://unsplash.com'),
-('Crystal Clear Precision Glue', 'Craft Supplies', 450, 'Fast-drying invisible modeling adhesive with a fine metal tip for wood, paper, and fabrics.', 'https://unsplash.com'),
-('Botanical Pressed Flower Frame', 'Handworks & Souvenirs', 1900, 'Handmade brass and glass wall frame preserving real dried wildflowers and eucalyptus leaves.', 'https://unsplash.com'),
-('Miniature Ceramic Vase Trio', 'Souvenirs', 980, 'Set of three tiny hand-molded and painted terracotta & cream vases for dioramas or shelf decor.', 'https://unsplash.com'),
-('Cozy Greenhouse Diorama Kit', 'House Models', 4600, 'Complete DIY miniature glasshouse kit with tiny terracotta pots, wooden shelves, and tools.', 'https://unsplash.com'),
-('Precision Craft Knife & Mat Kit', 'Craft Supplies', 1150, 'Self-healing cutting mat paired with an ergonomic precision scalpel for clean architectural cuts.', 'https://unsplash.com');
+INSERT INTO products (name, category, price, descri ption, image_url) VALUES
+('Miniature Wooden Villa', 'House Models', 4200, 'Handcrafted two-story wooden house model with warm interior LED lighting and tiny furniture.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🏡< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Miniature Wooden Villa< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP HANDCRAFTED< /text >< /svg >'),
+('Tiny Velvet & Oak Armchair', 'Miniature Furniture', 1350, 'Aesthetic 1:12 scale handmade armchair crafted from natural oak wood and soft linen fabric.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🛋️< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Tiny Velvet Armchair< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP HANDCRAFTED< /text >< /svg >'),
+('Architectural Kraft Cardboard', 'Special Cardboards', 680, 'Pack of 12 dense 2mm textured craft and ivory modeling boards for sturdy miniature walls.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >📐< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Kraft Cardboard Set< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP SUPPLIES< /text >< /svg >'),
+('Crystal Clear Precision Glue', 'Craft Supplies', 450, 'Fast-drying invisible modeling adhesive with a fine metal tip for wood, paper, and fabrics.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🧴< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Precision Craft Glue< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP SUPPLIES< /text >< /svg >'),
+('Botanical Pressed Flower Frame', 'Handworks & Souvenirs', 1900, 'Handmade brass and glass wall frame preserving real dried wildflowers and eucalyptus leaves.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🌺< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Pressed Flower Frame< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP SOUVENIRS< /text >< /svg >'),
+('Miniature Ceramic Vase Trio', 'Souvenirs', 980, 'Set of three tiny hand-molded and painted terracotta & cream vases for dioramas or shelf decor.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🏺< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Ceramic Vase Trio< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP SOUVENIRS< /text >< /svg >'),
+('Cozy Greenhouse Diorama Kit', 'House Models', 4600, 'Complete DIY miniature glasshouse kit with tiny terracotta pots, wooden shelves, and tools.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >🌿< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Greenhouse Diorama Kit< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP HANDCRAFTED< /text >< /svg >'),
+('Precision Craft Knife & Mat', 'Craft Supplies', 1150, 'Self-healing cutting mat paired with an ergonomic precision scalpel for clean architectural cuts.', 'data:image/svg+xml;utf8,< svg xmlns="http://w3.org" width="600" height="400" >< rect width="600" height="400" fill="%23f7eef0"/ >< rect x="20" y="20" width="560" height="360" rx="14" fill="none" stroke="%236b1d2f" stroke-width="2" stroke-opacity="0.3"/ >< text x="300" y="185" font-size="84" text-anchor="middle" >✂️< /text >< text x="300" y="255" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="%236b1d2f" text-anchor="middle" >Craft Knife &amp; Mat Set< /text >< text x="300" y="290" font-family="sans-serif" font-size="13" letter-spacing="3" fill="%23756367" text-anchor="middle" >ARTSHOP SUPPLIES< /text >< /svg >');
