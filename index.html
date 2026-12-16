@@ -2,39 +2,55 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Atelier Miniatures & Handworks</title>
+    <title>ArtShop — Handmade Miniatures & Craft Studio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
-        <div class="logo">Atelier Miniatures & Handworks</div>
+        <a href="index.html" class="logo">ArtShop</a>
         <nav>
-            <a href="index.html">Catalog</a>
+            <a href="index.html" class="active">Home</a>
             <a href="profile.html">My Profile</a>
             <a href="register.html">Register</a>
-            <button id="cart-toggle-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+            <button id="cart-toggle-btn" class="cart-nav-btn">Cart (<span id="cart-count">0</span>)</button>
         </nav>
     </header>
 
     <section class="hero">
-        <h1>Aesthetic House Models, Miniatures & Craft Supplies</h1>
-        <p>Handcrafted souvenirs, tiny furniture, precision glue, and architectural cardboards for creators.</p>
+        <span class="hero-tag">HANDCRAFTED STUDIO</span>
+        <h1>Aesthetic House Models, Miniatures & Craft Materials</h1>
+        <p>Curated handmade souvenirs, miniature furniture, special architectural cardboards, and precision glues.</p>
     </section>
 
     <main>
         <div id="products-container" class="grid"></div>
     </main>
 
+    <!-- Всплывающее окно "Посмотреть товар" (Quick View Modal) -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-card">
+            <button id="close-modal-btn" class="close-btn modal-close">✕</button>
+            <img id="modal-img" src="" alt="Product">
+            <div class="modal-info">
+                <span id="modal-category" class="badge"></span>
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+                <p class="modal-price"><span id="modal-price"></span> KGS</p>
+                <button id="modal-add-btn" class="burgundy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Выдвижная корзина (Cart Drawer) -->
     <div id="cart-drawer" class="cart-drawer hidden">
         <div class="cart-header">
-            <h3>Your Basket</h3>
+            <h3>Your Shopping Cart</h3>
             <button id="close-cart-btn" class="close-btn">✕</button>
         </div>
         <div id="cart-items" class="cart-items"></div>
         <div class="cart-footer">
-            <p class="cart-total">Total: <span id="cart-total-price">0</span> KGS</p>
-            <button id="checkout-btn" class="checkout-btn">Buy Now (Place Order)</button>
+            <p class="cart-total">Total: <strong><span id="cart-total-price">0</span> KGS</strong></p>
+            <button id="checkout-btn" class="burgundy-btn">Buy Now</button>
             <p id="order-status" class="status-msg"></p>
         </div>
     </div>

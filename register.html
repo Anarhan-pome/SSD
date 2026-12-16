@@ -2,26 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register - Atelier Miniatures</title>
+    <title>Register — ArtShop</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
-        <div class="logo">Atelier Miniatures & Handworks</div>
+        <a href="index.html" class="logo">ArtShop</a>
         <nav>
-            <a href="index.html">Catalog</a>
+            <a href="index.html">← Back to Home</a>
             <a href="profile.html">My Profile</a>
-            <a href="register.html">Register</a>
+            <a href="register.html" class="active">Register</a>
         </nav>
     </header>
 
     <main class="form-box">
-        <h2>Create Creator Profile</h2>
-        <p class="subtitle">Register to save your miniature & handwork orders.</p>
+        <span class="hero-tag">JOIN ARTSHOP</span>
+        <h2>Create Your Profile</h2>
+        <p class="muted-text">Save your handmade orders and track your miniature collection.</p>
         <form id="register-form">
-            <input type="text" id="username" placeholder="Your Name" required>
-            <input type="email" id="email" placeholder="Your Email" required>
-            <button type="submit" class="primary-btn">Create Profile</button>
+            <input type="text" id="username" placeholder="Your Full Name" required>
+            <input type="email" id="email" placeholder="Your Email Address" required>
+            <button type="submit" class="burgundy-btn">Create Account</button>
         </form>
         <p id="status-message" class="status-msg"></p>
     </main>

@@ -44,7 +44,12 @@ def register_user():
     user_id = cursor.lastrowid
     conn.commit()
     conn.close()
-    return jsonify({'message': 'Welcome to Atelier Craft!', 'user_id': user_id, 'username': data['username'], 'email': data['email']})
+    return jsonify({
+        'message': 'Account created! Welcome to ArtShop.',
+        'user_id': user_id,
+        'username': data['username'],
+        'email': data['email']
+    })
 
 @app.route('/api/orders', methods=['POST'])
 def create_order():
@@ -59,14 +64,14 @@ def create_order():
         )
     conn.commit()
     conn.close()
-    return jsonify({'message': 'Order saved to database!'})
+    return jsonify({'message': 'Order placed! Check My Profile to see it.'})
 
 @app.route('/api/orders/<int:user_id>', methods=['GET'])
 def get_user_orders(user_id):
     conn = sqlite3.connect('shop.db')
     conn.row_factory = sqlite3.Row
     orders = conn.execute('''
-        SELECT orders.id, products.name, products.price, orders.quantity, (products.price * orders.quantity) AS total
+        SELECT orders.id, products.name, products.image_url, products.price, orders.quantity, (products.price * orders.quantity) AS total
         FROM orders
         JOIN products ON orders.product_id = products.id
         WHERE orders.user_id = ?

@@ -21,11 +21,11 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 INSERT INTO products (name, category, price, description, image_url) VALUES
-('Aesthetic Wooden Villa Model', 'Models', 3800, 'Handmade miniature wooden house kit with warm LED lights', 'https://unsplash.com'),
-('Miniature Cozy Armchair', 'Furniture', 1200, 'Handcrafted tiny linen & oak armchair for architectural dioramas', 'https://unsplash.com'),
-('Architectural Craft Cardboard Pack', 'Special Cardboards', 650, '10 sheets of dense 2mm kraft & white modeling cardboard', 'https://unsplash.com'),
-('Crystal Clear Craft Glue (100ml)', 'Glue & Tools', 420, 'Fast-drying invisible precision glue for wood, paper, and miniatures', 'https://unsplash.com'),
-('Botanical Pressed Flower Frame', 'Handworks & Souvenirs', 1950, 'Aesthetic handmade glass & brass wall souvenir with dried wildflowers', 'https://unsplash.com'),
-('Precision Craft Knife & Mat Set', 'Handwork Supplies', 1100, 'Self-healing cutting mat with fine scalpel blades for detailed models', 'https://unsplash.com'),
-('Cozy Greenhouse Diorama Kit', 'Models', 4200, 'DIY miniature glasshouse model with tiny clay pots and wooden shelves', 'https://unsplash.com'),
-('Handmade Ceramic Miniature Vase Set', 'Souvenirs', 950, 'Set of 3 tiny hand-painted aesthetic vases for shelf decor or dollhouses', 'https://unsplash.com');
+('Miniature Wooden Villa', 'House Models', 4200, 'Handcrafted two-story wooden house model with warm interior LED lighting and tiny furniture.', 'https://unsplash.com'),
+('Tiny Velvet & Oak Armchair', 'Miniature Furniture', 1350, 'Aesthetic 1:12 scale handmade armchair crafted from natural oak wood and soft linen fabric.', 'https://unsplash.com'),
+('Architectural Kraft Cardboard Set', 'Special Cardboards', 680, 'Pack of 12 dense 2mm textured craft and ivory modeling boards for sturdy miniature walls.', 'https://unsplash.com'),
+('Crystal Clear Precision Glue', 'Craft Supplies', 450, 'Fast-drying invisible modeling adhesive with a fine metal tip for wood, paper, and fabrics.', 'https://unsplash.com'),
+('Botanical Pressed Flower Frame', 'Handworks & Souvenirs', 1900, 'Handmade brass and glass wall frame preserving real dried wildflowers and eucalyptus leaves.', 'https://unsplash.com'),
+('Miniature Ceramic Vase Trio', 'Souvenirs', 980, 'Set of three tiny hand-molded and painted terracotta & cream vases for dioramas or shelf decor.', 'https://unsplash.com'),
+('Cozy Greenhouse Diorama Kit', 'House Models', 4600, 'Complete DIY miniature glasshouse kit with tiny terracotta pots, wooden shelves, and tools.', 'https://unsplash.com'),
+('Precision Craft Knife & Mat Kit', 'Craft Supplies', 1150, 'Self-healing cutting mat paired with an ergonomic precision scalpel for clean architectural cuts.', 'https://unsplash.com');
