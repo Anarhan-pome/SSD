@@ -16,7 +16,7 @@ Student code: [Anarkhan]     My shop sells: [handworks/suveniers/furniture/thing
 
 ## 2. Diagram
 
-*(Сделай схему на excalidraw.com: 3 блока — Frontend (`index.html`, `shop-api.js`), Backend (`server.py`), Database (`shop.db`) и 4 стрелки между ними, сохрани скриншот как `images/diagram.png`)*
+Frontend (`index.html`, `shop-api.js`), Backend (`server.py`), Database (`shop.db`) и 4 стрелки между ними, сохрани скриншот как `images/diagram.png`)*
 
 ![Diagram](https://excalidraw.com/#json=bJRt09BfdcYAuIgAF8KdK,y54Y4VmzqIZ1SIBzyZZuog)
 
@@ -28,7 +28,7 @@ Student code: [Anarkhan]     My shop sells: [handworks/suveniers/furniture/thing
 
 ## 3. Database
 
-*(Вставь этот код на сайте dbdiagram.io, сделай скриншот и сохрани как `images/database.png`)*:
+ `images/database.png`)*:
 
 ```dbml
 Table products {
