@@ -15,21 +15,22 @@
         </nav>
     </header>
 
-    <main class="profile-layout">
-        <div class="profile-sidebar">
-            <div class="avatar-circle" id="avatar-letter">A</div>
-            <h2 id="profile-name">Guest Creator</h2>
-            <p id="profile-email" class="muted-text">guest@artshop.com</p>
-            <hr class="divider">
-            <a href="register.html" class="outline-btn full-width">Edit / Register Profile</a>
-            <a href="index.html" class="burgundy-btn full-width" style="display:block; text-align:center; text-decoration:none; margin-top:10px;">← Return to Shop</a>
-        </div>
+    <main class="form-box">
+        <h2>My Profile</h2>
+        <div id="profile-info"></div>
 
-        <div class="profile-orders">
-            <h2>My Orders History</h2>
-            <p class="muted-text">All items you purchased from ArtShop are saved in our database.</p>
-            <div id="orders-list" class="orders-grid">Loading your orders...</div>
-        </div>
+        <!-- Форма редактирования профиля -->
+        <form id="edit-profile-form" style="display: none; margin-top: 20px;">
+            <h3>Edit Profile</h3>
+            <input type="text" id="edit-username" placeholder="New Name" required>
+            <input type="email" id="edit-email" placeholder="New Email" required>
+            <button type="submit" class="burgundy-btn">Save Changes</button>
+            <p id="edit-status" class="status-msg"></p>
+        </form>
+
+        <hr style="margin: 25px 0;">
+        <h3>My Orders</h3>
+        <div id="orders-list"></div>
     </main>
 
     <script src="js/shop-api.js"></script>
