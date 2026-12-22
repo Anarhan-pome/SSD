@@ -1,80 +1,142 @@
-    // --- 2. ПРОФИЛЬ, РЕДАКТИРОВАНИЕ И ЗАКАЗЫ (profile.html) ---
-    const profileBox = document.getElementById('profile-info');
-    const editForm = document.getElementById('edit-profile-form');
+document.addEventListener('DOMContentLoaded', () => {
+    const savedUser = JSON.parse(localStorage.getItem('artshop_user'));
+
+    // ==========================================
+    // 1. REGISTER / EDIT PAGE (register.html)
+    // ==========================================
+    const registerForm = document.getElementById('register-form');
+    if (registerForm) {
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const statusMsg = document.getElementById('status-message');
+        const submitBtn = registerForm.querySelector('button[type="submit"]');
+        const heading = document.querySelector('h2');
+
+        // If user is already logged in, switch the form to "Edit Profile" mode
+        if (savedUser && savedUser.user_id) {
+            if (heading) heading.textContent = 'Edit Your Profile';
+            if (submitBtn) submitBtn.textContent = 'Save Changes';
+            if (usernameInput) usernameInput.value = savedUser.username || '';
+            if (emailInput) emailInput.value = savedUser.email || '';
+        }
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+
+            const isEditing = Boolean(savedUser && savedUser.user_id);
+            const url = isEditing ? `/api/user/${savedUser.user_id}` : '/api/register';
+            const method = isEditing ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('artshop_user', JSON.stringify({
+                        user_id: data.user_id,
+                        username: data.username,
+                        email: data.email
+                    }));
+                    if (statusMsg) {
+                        statusMsg.style.color = 'green';
+                        statusMsg.textContent = data.message || 'Saved!';
+                    }
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 600);
+                } else {
+                    if (statusMsg) {
+                        statusMsg.style.color = 'red';
+                        statusMsg.textContent = data.error || 'Error saving profile';
+                    }
+                }
+            } catch (err) {
+                if (statusMsg) {
+                    statusMsg.style.color = 'red';
+                    statusMsg.textContent = 'Server connection error';
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // 2. PROFILE PAGE (profile.html)
+    // ==========================================
+    // Supports common IDs from your template
+    const avatarLetter = document.getElementById('avatar-letter') || document.querySelector('.avatar, .profile-avatar');
+    const nameEl = document.getElementById('profile-name') || document.getElementById('username') || document.querySelector('.profile-card h2, main h2');
+    const emailEl = document.getElementById('profile-email') || document.getElementById('email') || document.querySelector('.profile-card p, .muted-text');
     const ordersList = document.getElementById('orders-list');
 
-    if (profileBox) {
-        if (!currentUser) {
-            profileBox.innerHTML = '<p>Вы не вошли в аккаунт. <a href="register.html">Зарегистрироваться</a></p>';
-        } else {
-            profileBox.innerHTML = `
-                <p><strong>Name:</strong> <span id="display-name">${currentUser.username}</span></p>
-                <p><strong>Email:</strong> <span id="display-email">${currentUser.email}</span></p>
-                <button id="logout-btn" class="burgundy-btn">Log Out</button>
-            `;
-
-            document.getElementById('logout-btn').addEventListener('click', () => {
-                localStorage.removeItem('artshop_user');
-                window.location.href = 'register.html';
-            });
-
-            // Показываем форму редактирования и подставляем текущие значения
-            if (editForm) {
-                editForm.style.display = 'block';
-                document.getElementById('edit-username').value = currentUser.username;
-                document.getElementById('edit-email').value = currentUser.email;
-
-                editForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const newUsername = document.getElementById('edit-username').value;
-                    const newEmail = document.getElementById('edit-email').value;
-                    const editStatus = document.getElementById('edit-status');
-
-                    try {
-                        const res = await fetch(`/api/user/${currentUser.user_id}`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ username: newUsername, email: newEmail })
-                        });
-                        const data = await res.json();
-
-                        if (res.ok) {
-                            // Обновляем данные в браузере и на странице
-                            localStorage.setItem('artshop_user', JSON.stringify({
-                                user_id: data.user_id,
-                                username: data.username,
-                                email: data.email
-                            }));
-                            document.getElementById('display-name').textContent = data.username;
-                            document.getElementById('display-email').textContent = data.email;
-                            editStatus.style.color = 'green';
-                            editStatus.textContent = data.message;
-                        } else {
-                            editStatus.style.color = 'red';
-                            editStatus.textContent = data.error || 'Ошибка обновления';
-                        }
-                    } catch (err) {
-                        editStatus.style.color = 'red';
-                        editStatus.textContent = 'Ошибка соединения с сервером';
-                    }
-                });
+    if (window.location.pathname.includes('profile')) {
+        if (savedUser && savedUser.username) {
+            if (avatarLetter && avatarLetter.textContent.trim().length <= 2) {
+                avatarLetter.textContent = savedUser.username.charAt(0).toUpperCase();
             }
+            if (nameEl) nameEl.textContent = savedUser.username;
+            if (emailEl) emailEl.textContent = savedUser.email;
 
-            // Загружаем заказы пользователя
-            if (ordersList) {
-                fetch(`/api/orders/${currentUser.user_id}`)
+            if (ordersList && savedUser.user_id) {
+                fetch(`/api/orders/${savedUser.user_id}`)
                     .then(res => res.json())
                     .then(orders => {
                         if (!orders.length) {
                             ordersList.innerHTML = '<p>No orders yet.</p>';
                             return;
                         }
-                        ordersList.innerHTML = orders.map(item => `
-                            <div class="order-card" style="padding:10px; border-bottom:1px solid #ccc;">
-                                <strong>${item.name}</strong> — Qty: ${item.quantity} | Total: ${item.total}
+                        ordersList.innerHTML = orders.map(o => `
+                            <div class="order-item">
+                                <strong>${o.name}</strong> — Qty: ${o.quantity} | Total: $${o.total}
                             </div>
                         `).join('');
                     });
             }
         }
     }
+
+    // ==========================================
+    // 3. SHOP PRODUCTS (index.html)
+    // ==========================================
+    const productsGrid = document.getElementById('products-grid') || document.getElementById('products-container') || document.querySelector('.products-grid');
+    if (productsGrid) {
+        fetch('/api/products')
+            .then(res => res.json())
+            .then(products => {
+                productsGrid.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : ''}
+                        <h3>${p.name}</h3>
+                        <p>${p.description || ''}</p>
+                        <p class="price">$${p.price}</p>
+                        <button class="burgundy-btn" onclick="orderProduct(${p.id})">Buy Now</button>
+                    </div>
+                `).join('');
+            });
+    }
+});
+
+async function orderProduct(productId) {
+    const user = JSON.parse(localStorage.getItem('artshop_user'));
+    if (!user || !user.user_id) {
+        alert('Please register first!');
+        window.location.href = 'register.html';
+        return;
+    }
+
+    const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: user.user_id,
+            items: [{ id: productId, quantity: 1 }]
+        })
+    });
+    const data = await res.json();
+    alert(data.message || data.error);
+}
