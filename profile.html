@@ -7,7 +7,7 @@
     <style>
         .profile-wrapper { max-width: 600px; margin: 40px auto; padding: 30px; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
         .avatar-box { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
-        .avatar-circle { width: 80px; height: 80px; border-radius: 50%; background: #801b29; color: #fff; font-size: 32px; font-weight: bold; display: flex; align-items: center; justify-content: center; overflow: hidden; object-fit: cover; }
+        .avatar-circle { width: 80px; height: 80px; border-radius: 50%; background: #801b29; color: #fff; font-size: 32px; font-weight: bold; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
         .auth-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
         .btn-outline { padding: 8px 16px; border: 1px solid #801b29; background: transparent; color: #801b29; border-radius: 8px; cursor: pointer; font-weight: 600; }
@@ -28,14 +28,12 @@
     </header>
 
     <main class="profile-wrapper">
-        <!-- Панель кнопок Log In / Create Account / Exit -->
         <div class="auth-bar">
             <button type="button" id="show-login-btn" class="btn-outline">Log In</button>
             <button type="button" id="create-account-btn" class="btn-outline">Create Account</button>
-            <button type="button" id="exit-btn" class="btn-exit">Exit (Выйти)</button>
+            <button type="button" id="exit-btn" class="btn-exit">Exit</button>
         </div>
 
-        <!-- Всплывающий блок входа по Email -->
         <div id="login-box" class="login-modal">
             <label>Enter your Email to Log In:</label>
             <div style="display:flex; gap:8px; margin-top:6px;">
@@ -44,38 +42,20 @@
             </div>
         </div>
 
-        <!-- Аватар и заголовок -->
         <div class="avatar-box">
             <div class="avatar-circle" id="avatar-preview">G</div>
             <div>
                 <h2 id="header-username" style="margin:0;">Guest User</h2>
-                <p id="account-badge" style="margin:4px 0 0; font-size:13px; color:#777;">Guest Mode (редактируйте свободно)</p>
+                <p id="account-badge" style="margin:4px 0 0; font-size:13px; color:#777;">Guest Mode</p>
             </div>
         </div>
 
-        <!-- Форма редактирования (работает сразу без входа!) -->
         <form id="profile-form">
-            <div class="field-group">
-                <label>Profile Photo (Фото)</label>
-                <input type="file" id="avatar-input" accept="image/*">
-            </div>
-            <div class="field-group">
-                <label>Full Name (Имя)</label>
-                <input type="text" id="prof-username" placeholder="Your Name" required>
-            </div>
-            <div class="field-group">
-                <label>Email</label>
-                <input type="email" id="prof-email" placeholder="your@email.com" required>
-            </div>
-            <div class="field-group">
-                <label>Phone (Телефон)</label>
-                <input type="text" id="prof-phone" placeholder="+996 ...">
-            </div>
-            <div class="field-group">
-                <label>Delivery Address (Адрес)</label>
-                <input type="text" id="prof-address" placeholder="City, Street...">
-            </div>
-
+            <div class="field-group"><label>Profile Photo</label><input type="file" id="avatar-input" accept="image/*"></div>
+            <div class="field-group"><label>Full Name</label><input type="text" id="prof-username" placeholder="Your Name" required></div>
+            <div class="field-group"><label>Email</label><input type="email" id="prof-email" placeholder="your@email.com" required></div>
+            <div class="field-group"><label>Phone</label><input type="text" id="prof-phone" placeholder="+996 ..."></div>
+            <div class="field-group"><label>Address</label><input type="text" id="prof-address" placeholder="City, Street..."></div>
             <button type="submit" class="burgundy-btn" style="width:100%; margin-top:10px;">Save Profile</button>
             <p id="status-message" class="status-msg"></p>
         </form>
