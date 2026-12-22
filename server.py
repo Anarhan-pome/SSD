@@ -16,42 +16,39 @@ def get_db():
 
 def init_db():
     conn = get_db()
-    conn.executescript('''
-        CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            price INTEGER NOT NULL,
-            description TEXT,
-            image_url TEXT
-        );
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            phone TEXT DEFAULT '',
-            address TEXT DEFAULT '',
-            avatar TEXT DEFAULT ''
-        );
-        CREATE TABLE IF NOT EXISTS orders (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            product_id INTEGER NOT NULL,
-            quantity INTEGER NOT NULL DEFAULT 1,
-            FOREIGN KEY (user_id) REFERENCES users(id),
-            FOREIGN KEY (product_id) REFERENCES products(id)
-        );
-    ''')
+    sql_path = os.path.join(BASE_DIR, 'database.sql')
 
-    count = conn.execute('SELECT COUNT(*) FROM products').fetchone()[0]
-    if count == 0:
-        conn.executemany(
-            'INSERT INTO products (name, price, description, image_url) VALUES (?, ?, ?, ?)',
-            [
-                ('Miniature Ceramic Vase', 25, 'Handmade ceramic miniature for decor', ''),
-                ('Wooden Craft Box', 40, 'Eco-friendly carved wooden storage box', ''),
-                ('Special Modeling Cardboard Set', 15, 'High-density cardboard sheets for models', '')
-            ]
-        )
+    # 1. Загружаем ваш database.sql (чтобы вернулись все товары!)
+    if os.path.exists(sql_path):
+        with open(sql_path, 'r', encoding='utf-8') as f:
+            conn.executescript(f.read())
+    else:
+        conn.executescript('''
+            CREATE TABLE IF NOT EXISTS products (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                price INTEGER NOT NULL,
+                description TEXT,
+                image_url TEXT
+            );
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS orders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                product_id INTEGER NOT NULL,
+                quantity INTEGER NOT NULL DEFAULT 1
+            );
+        ''')
+
+    # 2. Добавляем новые колонки в users, если их еще нет в database.sql
+    existing_cols = [row[1] for row in conn.execute('PRAGMA table_info(users)').fetchall()]
+    for col in ['phone', 'address', 'avatar']:
+        if col not in existing_cols:
+            conn.execute(f"ALTER TABLE users ADD COLUMN {col} TEXT DEFAULT ''")
 
     conn.commit()
     conn.close()
@@ -171,7 +168,7 @@ def update_user(user_id):
 @app.route('/api/orders', methods=['POST'])
 def create_order():
     data = request.get_json()
-    user_id = data.get('user_id', 1)
+    user_id = data.get('user_id') or 1
     items = data.get('items', [])
 
     if not items:
@@ -185,7 +182,7 @@ def create_order():
         )
     conn.commit()
     conn.close()
-    return jsonify({'message': 'Заказ оформлен!'})
+    return jsonify({'message': 'Заказ оформлен! Посмотрите его в разделе My Profile.'})
 
 
 @app.route('/api/orders/<int:user_id>', methods=['GET'])
