@@ -10,6 +10,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentUser = JSON.parse(localStorage.getItem('artshop_user')) || defaultGuest;
 
+    // ==========================================
+    // 1. ТОВАРЫ НА ГЛАВНОЙ СТРАНИЦЕ (index.html)
+    // ==========================================
+    const productsContainer =
+        document.getElementById('products-grid') ||
+        document.getElementById('products-container') ||
+        document.getElementById('product-list') ||
+        document.querySelector('.products-grid, .products');
+
+    if (productsContainer) {
+        fetch('/api/products')
+            .then(res => res.json())
+            .then(products => {
+                if (!products.length) {
+                    productsContainer.innerHTML = '<p>No products found in database.</p>';
+                    return;
+                }
+                productsContainer.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : ''}
+                        <h3>${p.name}</h3>
+                        <p>${p.description || ''}</p>
+                        <p class="price">${p.price} KGS</p>
+                        <button class="burgundy-btn" onclick="orderProduct(${p.id})">Buy Now</button>
+                    </div>
+                `).join('');
+            })
+            .catch(() => {
+                productsContainer.innerHTML = '<p>Error loading products.</p>';
+            });
+    }
+
+    // ==========================================
+    // 2. ПРОФИЛЬ И РЕДАКТИРОВАНИЕ (profile.html)
+    // ==========================================
     const profileForm = document.getElementById('profile-form');
     if (profileForm) {
         const avatarPreview = document.getElementById('avatar-preview');
@@ -47,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderProfile(currentUser);
 
-        // Загрузка фото с компьютера
         avatarInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -59,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.readAsDataURL(file);
         });
 
-        // Сохранение изменений (работает и для гостя, и для аккаунта)
         profileForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             currentUser.username = nameInput.value.trim();
@@ -85,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     statusMsg.textContent = data.error;
                 }
             } else {
-                // Гостевое сохранение прямо в браузере без регистрации
                 localStorage.setItem('artshop_user', JSON.stringify(currentUser));
                 renderProfile(currentUser);
                 statusMsg.style.color = 'green';
@@ -93,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Кнопка Create Account (сохраняет текущий профиль в базу данных)
         document.getElementById('create-account-btn').addEventListener('click', async () => {
             const username = nameInput.value.trim();
             const email = emailInput.value.trim();
@@ -127,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Кнопка Log In
         const loginBox = document.getElementById('login-box');
         document.getElementById('show-login-btn').addEventListener('click', () => {
             loginBox.style.display = loginBox.style.display === 'block' ? 'none' : 'block';
@@ -155,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Кнопка Exit (Выйти)
         document.getElementById('exit-btn').addEventListener('click', () => {
             localStorage.removeItem('artshop_user');
             currentUser = { ...defaultGuest };
@@ -177,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     list.innerHTML = orders.map(o => `
                         <div style="padding:8px 0; border-bottom:1px solid #eee;">
-                            <strong>${o.name}</strong> — ${o.quantity} шт. | $${o.total}
+                            <strong>${o.name}</strong> — ${o.quantity} шт. | ${o.total} KGS
                         </div>
                     `).join('');
                 });
@@ -186,3 +215,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentUser.id) loadOrders(currentUser.id);
     }
 });
+
+async function orderProduct(productId) {
+    const user = JSON.parse(localStorage.getItem('artshop_user'));
+    const userId = (user && user.id) ? user.id : 1;
+
+    const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: userId,
+            items: [{ id: productId, quantity: 1 }]
+        })
+    });
+    const data = await res.json();
+    alert(data.message || data.error);
+}
