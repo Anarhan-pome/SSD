@@ -1,71 +1,66 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const currentUser = JSON.parse(localStorage.getItem('artshop_user'));
-
-   
-    const registerForm = document.getElementById('register-form');
-    if (registerForm) {
-        registerForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
-            const statusMsg = document.getElementById('status-message');
-
-            try {
-                const response = await fetch('/api/register', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, email })
-                });
-                const result = await response.json();
-
-                if (response.ok) {
-                    localStorage.setItem('artshop_user', JSON.stringify({
-                        user_id: result.user_id,
-                        username: result.username,
-                        email: result.email
-                    }));
-                    statusMsg.style.color = 'green';
-                    statusMsg.textContent = result.message;
-                    setTimeout(() => {
-                        window.location.href = 'profile.html';
-                    }, 800);
-                } else {
-                    statusMsg.style.color = 'red';
-                    statusMsg.textContent = result.error || 'Registration error';
-                }
-            } catch (err) {
-                statusMsg.style.color = 'red';
-                statusMsg.textContent = 'Server connection error';
-            }
-        });
-    }
-
-   
-    const profileName = document.getElementById('profile-username');
-    const profileEmail = document.getElementById('profile-email');
+    // --- 2. ПРОФИЛЬ, РЕДАКТИРОВАНИЕ И ЗАКАЗЫ (profile.html) ---
     const profileBox = document.getElementById('profile-info');
+    const editForm = document.getElementById('edit-profile-form');
     const ordersList = document.getElementById('orders-list');
 
-    if (profileBox || ordersList || profileName) {
+    if (profileBox) {
         if (!currentUser) {
-            if (profileBox) {
-                profileBox.innerHTML = '<p>You are not logged in. <a href="register.html">Register here</a></p>';
-            }
+            profileBox.innerHTML = '<p>Вы не вошли в аккаунт. <a href="register.html">Зарегистрироваться</a></p>';
         } else {
-            if (profileName) profileName.textContent = currentUser.username;
-            if (profileEmail) profileEmail.textContent = currentUser.email;
-            if (profileBox) {
-                profileBox.innerHTML = `
-                    <p><strong>Name:</strong> ${currentUser.username}</p>
-                    <p><strong>Email:</strong> ${currentUser.email}</p>
-                    <button id="logout-btn" class="burgundy-btn">Log Out</button>
-                `;
-                document.getElementById('logout-btn').addEventListener('click', () => {
-                    localStorage.removeItem('artshop_user');
-                    window.location.href = 'register.html';
+            profileBox.innerHTML = `
+                <p><strong>Name:</strong> <span id="display-name">${currentUser.username}</span></p>
+                <p><strong>Email:</strong> <span id="display-email">${currentUser.email}</span></p>
+                <button id="logout-btn" class="burgundy-btn">Log Out</button>
+            `;
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                localStorage.removeItem('artshop_user');
+                window.location.href = 'register.html';
+            });
+
+            // Показываем форму редактирования и подставляем текущие значения
+            if (editForm) {
+                editForm.style.display = 'block';
+                document.getElementById('edit-username').value = currentUser.username;
+                document.getElementById('edit-email').value = currentUser.email;
+
+                editForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const newUsername = document.getElementById('edit-username').value;
+                    const newEmail = document.getElementById('edit-email').value;
+                    const editStatus = document.getElementById('edit-status');
+
+                    try {
+                        const res = await fetch(`/api/user/${currentUser.user_id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username: newUsername, email: newEmail })
+                        });
+                        const data = await res.json();
+
+                        if (res.ok) {
+                            // Обновляем данные в браузере и на странице
+                            localStorage.setItem('artshop_user', JSON.stringify({
+                                user_id: data.user_id,
+                                username: data.username,
+                                email: data.email
+                            }));
+                            document.getElementById('display-name').textContent = data.username;
+                            document.getElementById('display-email').textContent = data.email;
+                            editStatus.style.color = 'green';
+                            editStatus.textContent = data.message;
+                        } else {
+                            editStatus.style.color = 'red';
+                            editStatus.textContent = data.error || 'Ошибка обновления';
+                        }
+                    } catch (err) {
+                        editStatus.style.color = 'red';
+                        editStatus.textContent = 'Ошибка соединения с сервером';
+                    }
                 });
             }
 
+            // Загружаем заказы пользователя
             if (ordersList) {
                 fetch(`/api/orders/${currentUser.user_id}`)
                     .then(res => res.json())
@@ -83,44 +78,3 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-
-  
-    const productsContainer = document.getElementById('products-container') || document.querySelector('.products-grid');
-    if (productsContainer) {
-        fetch('/api/products')
-            .then(res => res.json())
-            .then(products => {
-                productsContainer.innerHTML = products.map(p => `
-                    <div class="product-card">
-                        ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : ''}
-                        <h3>${p.name}</h3>
-                        <p>${p.description || ''}</p>
-                        <p class="price">${p.price}</p>
-                        <button class="burgundy-btn" onclick="orderProduct(${p.id})">Buy Now</button>
-                    </div>
-                `).join('');
-            });
-    }
-});
-
-
-async function orderProduct(productId) {
-    const user = JSON.parse(localStorage.getItem('artshop_user'));
-    if (!user) {
-        alert('Please register first!');
-        window.location.href = 'register.html';
-        return;
-    }
-
-    const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            user_id: user.user_id,
-            items: [{ id: productId, quantity: 1 }]
-        })
-    });
-    const data = await res.json();
-    alert(data.message || data.error);
-}
-
